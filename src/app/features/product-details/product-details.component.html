@@ -1,0 +1,195 @@
+<div class="product-details-page" *ngIf="product; else notFound">
+
+  <!-- Breadcrumb -->
+  <div class="container pt-4 pb-2">
+    <div class="breadcrumb-kron">
+      <a routerLink="/">Home</a>
+      <i class="bi bi-chevron-right"></i>
+      <a routerLink="/products">Shop</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>{{ product.name }}</span>
+    </div>
+  </div>
+
+  <!-- Main Product Section -->
+  <section class="container product-main-section">
+    <div class="product-grid">
+
+      <!-- Gallery -->
+      <div class="gallery-section">
+        <div class="main-image-wrap">
+          <img [src]="product.images[selectedImage()]" [alt]="product.name" class="main-image">
+          <div class="gallery-badges">
+            <span class="kron-badge badge-accent" *ngIf="product.isNew">NEW</span>
+            <span class="kron-badge badge-danger" *ngIf="product.discount">-{{ product.discount }}%</span>
+          </div>
+        </div>
+        <div class="thumbnail-row">
+          <button *ngFor="let img of product.images; let i = index"
+                  class="thumb-btn" [class.active]="selectedImage() === i"
+                  (click)="selectedImage.set(i)">
+            <img [src]="img" [alt]="product.name + ' view ' + (i+1)">
+          </button>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="info-section">
+        <div class="brand-label">{{ product.brand }}</div>
+        <h1 class="product-title">{{ product.name }}</h1>
+
+        <!-- Rating -->
+        <div class="rating-row">
+          <div class="stars">
+            <i class="bi" *ngFor="let s of getStars(product.rating)"
+               [class.bi-star-fill]="s < Math.floor(product.rating)"
+               [class.bi-star-half]="s === Math.floor(product.rating) && product.rating % 1 >= 0.5"
+               [class.bi-star]="s > Math.floor(product.rating) && !(s === Math.floor(product.rating) && product.rating % 1 >= 0.5)">
+            </i>
+          </div>
+          <span class="rating-num">{{ product.rating }}</span>
+          <span class="review-count">({{ product.reviewCount }} reviews)</span>
+          <span class="in-stock" [class.out]="!product.inStock">
+            <i class="bi" [class.bi-check-circle-fill]="product.inStock" [class.bi-x-circle-fill]="!product.inStock"></i>
+            {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+          </span>
+        </div>
+
+        <!-- Price -->
+        <div class="price-row">
+          <span class="price-main">₹{{ product.price | number }}</span>
+          <span class="price-original" *ngIf="product.originalPrice">₹{{ product.originalPrice | number }}</span>
+          <span class="savings-badge" *ngIf="product.discount">Save {{ product.discount }}%</span>
+        </div>
+
+        <!-- Short Desc -->
+        <p class="product-short-desc">{{ product.shortDescription }}</p>
+
+        <!-- Tags -->
+        <div class="tag-row">
+          <span class="kron-badge badge-purple" *ngFor="let tag of product.tags">{{ tag }}</span>
+        </div>
+
+        <!-- Quantity & Cart -->
+        <div class="purchase-row">
+          <div class="qty-control">
+            <button (click)="updateQty(-1)" [disabled]="quantity() <= 1">
+              <i class="bi bi-dash"></i>
+            </button>
+            <span>{{ quantity() }}</span>
+            <button (click)="updateQty(1)">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+
+          <button class="btn-kron-primary add-cart-btn" (click)="addToCart()" [class.success]="added()">
+            <i class="bi" [class.bi-bag-plus]="!added()" [class.bi-check-lg]="added()"></i>
+            {{ added() ? 'Added to Cart!' : 'Add to Cart' }}
+          </button>
+
+          <button class="wishlist-action-btn" title="Add to Wishlist">
+            <i class="bi bi-heart"></i>
+          </button>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="delivery-info">
+          <div class="delivery-item">
+            <i class="bi bi-truck"></i>
+            <div>
+              <div class="di-title">Free delivery</div>
+              <div class="di-sub">Orders above ₹999 qualify</div>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <i class="bi bi-arrow-repeat"></i>
+            <div>
+              <div class="di-title">30-day returns</div>
+              <div class="di-sub">Hassle-free returns policy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="product-tabs">
+      <div class="tab-nav">
+        <button [class.active]="activeTab() === 'description'" (click)="activeTab.set('description')">Description</button>
+        <button [class.active]="activeTab() === 'specs'"       (click)="activeTab.set('specs')">Specifications</button>
+        <button [class.active]="activeTab() === 'reviews'"     (click)="activeTab.set('reviews')">Reviews ({{ product.reviewCount }})</button>
+      </div>
+
+      <div class="tab-content">
+        <!-- Description -->
+        <div *ngIf="activeTab() === 'description'">
+          <p class="tab-desc">{{ product.description }}</p>
+        </div>
+
+        <!-- Specs -->
+        <div *ngIf="activeTab() === 'specs'" class="specs-table">
+          <div class="spec-row" *ngFor="let spec of product.specifications">
+            <span class="spec-label">{{ spec.label }}</span>
+            <span class="spec-value">{{ spec.value }}</span>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div *ngIf="activeTab() === 'reviews'" class="reviews-section">
+          <div class="review-summary">
+            <div class="review-score">
+              <span class="big-score">{{ product.rating }}</span>
+              <div class="stars">
+                <i class="bi bi-star-fill" *ngFor="let s of [1,2,3,4,5]"></i>
+              </div>
+              <span class="review-total">{{ product.reviewCount }} reviews</span>
+            </div>
+            <div class="review-bars">
+              <div class="bar-row" *ngFor="let b of [{stars:5,pct:70},{stars:4,pct:20},{stars:3,pct:7},{stars:2,pct:2},{stars:1,pct:1}]">
+                <span>{{ b.stars }}★</span>
+                <div class="bar-bg"><div class="bar-fill" [style.width.%]="b.pct"></div></div>
+                <span>{{ b.pct }}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-list">
+            <div class="review-card" *ngFor="let r of [{name:'Priya M.', text:'Absolutely love this product! Quality is amazing.', rating:5, date:'2 days ago'},{name:'Rahul K.',text:'Worth every rupee. Packaging was premium too.',rating:4,date:'1 week ago'}]">
+              <div class="reviewer-header">
+                <div class="reviewer-avatar">{{ r.name[0] }}</div>
+                <div>
+                  <div class="reviewer-name">{{ r.name }}</div>
+                  <div class="reviewer-date">{{ r.date }}</div>
+                </div>
+                <div class="stars ml-auto">
+                  <i class="bi bi-star-fill" *ngFor="let s of [1,2,3,4,5].slice(0, r.rating)"></i>
+                </div>
+              </div>
+              <p class="review-text">{{ r.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="section related-section" *ngIf="related.length">
+    <div class="container">
+      <h2 class="section-title">You May Also Like</h2>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-3" *ngFor="let p of related">
+          <app-product-card [product]="p"></app-product-card>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <i class="bi bi-exclamation-triangle"></i>
+    <h2>Product not found</h2>
+    <a routerLink="/products" class="btn-kron-primary">Browse All Products</a>
+  </div>
+</ng-template>

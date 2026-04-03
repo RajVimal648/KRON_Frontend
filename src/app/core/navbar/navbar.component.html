@@ -1,0 +1,56 @@
+<nav class="kron-nav" [class.scrolled]="scrolled()">
+  <div class="container-fluid nav-container">
+    <!-- Logo -->
+    <a routerLink="/" class="nav-logo" (click)="closeMenu()">
+      <span class="logo-icon">K</span>
+      <span class="logo-text">KRON</span>
+      <span class="logo-sub">STORE</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links d-none d-lg-flex">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a></li>
+      <li><a routerLink="/products" routerLinkActive="active">Shop</a></li>
+      <li><a routerLink="/orders" routerLinkActive="active">Orders</a></li>
+      <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <!-- Cart -->
+      <a routerLink="/cart" class="nav-icon-btn" title="Cart" id="nav-cart-btn">
+        <i class="bi bi-bag"></i>
+        <span class="cart-badge" *ngIf="cart.cartCount() > 0">{{ cart.cartCount() }}</span>
+      </a>
+
+      <!-- Auth -->
+      <ng-container *ngIf="auth.isLoggedIn(); else loginBtn">
+        <a routerLink="/profile" class="nav-icon-btn" title="Profile" id="nav-profile-btn">
+          <i class="bi bi-person-circle"></i>
+        </a>
+      </ng-container>
+      <ng-template #loginBtn>
+        <a routerLink="/login" class="btn-kron-primary btn-sm-nav" id="nav-login-btn">
+          Sign In
+        </a>
+      </ng-template>
+
+      <!-- Hamburger -->
+      <button class="hamburger d-lg-none" (click)="toggleMenu()" id="nav-hamburger-btn" [class.open]="menuOpen()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="menuOpen()">
+    <ul>
+      <li><a routerLink="/" (click)="closeMenu()"><i class="bi bi-house"></i> Home</a></li>
+      <li><a routerLink="/products" (click)="closeMenu()"><i class="bi bi-grid"></i> Shop</a></li>
+      <li><a routerLink="/cart" (click)="closeMenu()"><i class="bi bi-bag"></i> Cart <span class="cart-badge-inline" *ngIf="cart.cartCount() > 0">{{cart.cartCount()}}</span></a></li>
+      <li><a routerLink="/orders" (click)="closeMenu()"><i class="bi bi-receipt"></i> Orders</a></li>
+      <li><a routerLink="/profile" (click)="closeMenu()"><i class="bi bi-person"></i> Profile</a></li>
+      <li *ngIf="!auth.isLoggedIn()"><a routerLink="/login" (click)="closeMenu()"><i class="bi bi-box-arrow-in-right"></i> Sign In</a></li>
+    </ul>
+  </div>
+</nav>

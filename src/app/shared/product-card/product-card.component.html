@@ -1,0 +1,41 @@
+<a [routerLink]="['/products', product.slug]" class="product-card">
+  <!-- Image Wrapper -->
+  <div class="product-image-wrap">
+    <img [src]="product.images[0]" [alt]="product.name" class="product-img" loading="lazy">
+    <div class="product-overlay">
+      <button class="quick-add" (click)="addToCart($event)" [class.adding]="added" [id]="'add-to-cart-' + product.id">
+        <i class="bi" [class.bi-bag-plus]="!added" [class.bi-check-lg]="added"></i>
+        {{ added ? 'Added!' : 'Quick Add' }}
+      </button>
+    </div>
+    <div class="product-badges">
+      <span class="kron-badge badge-accent" *ngIf="product.isNew">NEW</span>
+      <span class="kron-badge badge-danger" *ngIf="product.discount">-{{ product.discount }}%</span>
+    </div>
+    <button class="wishlist-btn" (click)="$event.preventDefault()" title="Wishlist">
+      <i class="bi bi-heart"></i>
+    </button>
+  </div>
+
+  <!-- Product Info -->
+  <div class="product-info">
+    <div class="product-category">{{ product.category }}</div>
+    <h3 class="product-name">{{ product.name }}</h3>
+
+    <div class="product-rating">
+      <div class="stars">
+        <i class="bi" *ngFor="let s of getStars(product.rating)"
+           [class.bi-star-fill]="s < Math.floor(product.rating)"
+           [class.bi-star-half]="s === Math.floor(product.rating) && product.rating % 1 >= 0.5"
+           [class.bi-star]="s > Math.floor(product.rating) || (s === Math.floor(product.rating) && product.rating % 1 < 0.5)">
+        </i>
+      </div>
+      <span class="review-count">({{ product.reviewCount }})</span>
+    </div>
+
+    <div class="product-price">
+      <span class="price-current">₹{{ product.price | number }}</span>
+      <span class="price-original" *ngIf="product.originalPrice">₹{{ product.originalPrice | number }}</span>
+    </div>
+  </div>
+</a>

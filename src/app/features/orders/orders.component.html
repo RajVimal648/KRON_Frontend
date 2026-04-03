@@ -1,0 +1,114 @@
+<div class="orders-page">
+  <div class="container">
+    <div class="page-header-inner">
+      <div>
+        <h1 class="page-title">My Orders</h1>
+        <p class="page-sub">{{ orders.length }} total orders</p>
+      </div>
+      <a routerLink="/products" class="btn-kron-ghost">
+        <i class="bi bi-bag-plus"></i> Shop More
+      </a>
+    </div>
+
+    <div class="orders-list" *ngIf="orders.length > 0; else noOrders">
+      <div class="order-card" *ngFor="let order of orders" [class.expanded]="activeOrder?.id === order.id">
+        <!-- Order Header -->
+        <div class="order-header" (click)="toggleDetails(order)">
+          <div class="order-meta">
+            <div class="order-id"><i class="bi bi-receipt"></i> {{ order.id }}</div>
+            <div class="order-date"><i class="bi bi-calendar3"></i> {{ order.date }}</div>
+          </div>
+
+          <div class="order-info-row">
+            <div class="order-thumbnails">
+              <img *ngFor="let item of order.items.slice(0, 3)"
+                   [src]="item.product.images[0]" [alt]="item.product.name"
+                   class="order-thumb">
+              <span class="more-items" *ngIf="order.items.length > 3">+{{ order.items.length - 3 }}</span>
+            </div>
+
+            <div class="order-amount">
+              <div class="amount-label">Total</div>
+              <div class="amount-val">₹{{ order.total | number }}</div>
+            </div>
+
+            <span class="kron-badge {{ statusClass(order.status) }}">
+              <i class="bi" [class.bi-check-circle]="order.status === 'Delivered'"
+                            [class.bi-clock]="order.status === 'Pending'"
+                            [class.bi-gear]="order.status === 'Processing'"
+                            [class.bi-truck]="order.status === 'Shipped'"
+                            [class.bi-x-circle]="order.status === 'Cancelled'"></i>
+              {{ order.status }}
+            </span>
+
+            <button class="expand-btn" [class.rotated]="activeOrder?.id === order.id">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Details (Expandable) -->
+        <div class="order-details" *ngIf="activeOrder?.id === order.id">
+          <div class="order-items-grid">
+            <div class="order-item" *ngFor="let item of order.items">
+              <img [src]="item.product.images[0]" [alt]="item.product.name">
+              <div class="oi-info">
+                <div class="oi-name">{{ item.product.name }}</div>
+                <div class="oi-brand">{{ item.product.brand }}</div>
+                <div class="oi-qty">Qty: {{ item.quantity }}</div>
+              </div>
+              <div class="oi-price">₹{{ (item.product.price * item.quantity) | number }}</div>
+            </div>
+          </div>
+
+          <div class="order-footer-details">
+            <div class="detail-group">
+              <div class="detail-label"><i class="bi bi-geo-alt"></i> Delivery Address</div>
+              <div class="detail-val">{{ order.address }}</div>
+            </div>
+            <div class="detail-group">
+              <div class="detail-label"><i class="bi bi-credit-card"></i> Payment</div>
+              <div class="detail-val">{{ order.paymentMethod }}</div>
+            </div>
+            <div class="detail-group">
+              <div class="detail-label"><i class="bi bi-cash"></i> Total Paid</div>
+              <div class="detail-val total-bold">₹{{ order.total | number }}</div>
+            </div>
+          </div>
+
+          <!-- Tracking (visual only) -->
+          <div class="tracking-bar" *ngIf="order.status !== 'Cancelled'">
+            <div class="track-step" [class.done]="true">
+              <div class="track-dot"></div>
+              <div class="track-label">Ordered</div>
+            </div>
+            <div class="track-line" [class.done]="order.status !== 'Pending'"></div>
+            <div class="track-step" [class.done]="order.status === 'Processing' || order.status === 'Shipped' || order.status === 'Delivered'">
+              <div class="track-dot"></div>
+              <div class="track-label">Processing</div>
+            </div>
+            <div class="track-line" [class.done]="order.status === 'Shipped' || order.status === 'Delivered'"></div>
+            <div class="track-step" [class.done]="order.status === 'Shipped' || order.status === 'Delivered'">
+              <div class="track-dot"></div>
+              <div class="track-label">Shipped</div>
+            </div>
+            <div class="track-line" [class.done]="order.status === 'Delivered'"></div>
+            <div class="track-step" [class.done]="order.status === 'Delivered'">
+              <div class="track-dot"></div>
+              <div class="track-label">Delivered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noOrders>
+      <div class="empty-state-orders">
+        <i class="bi bi-bag-x"></i>
+        <h3>No orders yet</h3>
+        <p>Start exploring and place your first order!</p>
+        <a routerLink="/products" class="btn-kron-primary">Browse Products</a>
+      </div>
+    </ng-template>
+  </div>
+</div>

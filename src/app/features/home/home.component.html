@@ -1,0 +1,183 @@
+<!-- HOME PAGE -->
+
+<!-- ── Hero Section ── -->
+<section class="hero-section">
+  <div class="hero-carousel">
+    <div class="hero-slide" *ngFor="let slide of heroSlides; let i = index"
+         [class.active]="currentSlide() === i"
+         [style.background-image]="'url(' + slide.bg + ')'">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-tag fade-in-up">{{ slide.tag }}</span>
+        <h1 class="hero-title fade-in-up" style="animation-delay:0.1s">{{ slide.title }}</h1>
+        <p class="hero-sub fade-in-up" style="animation-delay:0.2s">{{ slide.sub }}</p>
+        <div class="hero-actions fade-in-up" style="animation-delay:0.3s">
+          <a routerLink="/products" class="btn-kron-primary btn-hero">
+            {{ slide.cta }} <i class="bi bi-arrow-right"></i>
+          </a>
+          <a routerLink="/products" class="btn-kron-outline btn-hero">
+            View All <i class="bi bi-grid"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    <button *ngFor="let slide of heroSlides; let i = index"
+            [class.active]="currentSlide() === i"
+            (click)="setSlide(i)">
+    </button>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-num">50K+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">800+</span>
+          <span class="stat-label">Premium Products</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">4.9★</span>
+          <span class="stat-label">Avg. Rating</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Returns Always</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Browse by</div>
+        <h2 class="section-title">Categories</h2>
+      </div>
+      <a routerLink="/products" class="btn-kron-ghost">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="categories-grid">
+      <a *ngFor="let cat of categories" [routerLink]="['/products']" [queryParams]="{category: cat.slug}"
+         class="category-card fade-in-up" [id]="'cat-' + cat.slug">
+        <div class="cat-img-wrap">
+          <img [src]="cat.image" [alt]="cat.name" loading="lazy">
+          <div class="cat-overlay" [style.background]="cat.gradient + '33'"></div>
+        </div>
+        <div class="cat-info">
+          <i class="bi {{ cat.icon }} cat-icon"></i>
+          <div>
+            <div class="cat-name">{{ cat.name }}</div>
+            <div class="cat-count">{{ cat.productCount }} Products</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Products ── -->
+<section class="section bg-surface-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Hand-picked</div>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <a routerLink="/products" class="btn-kron-ghost">Shop All <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3 fade-in-up" *ngFor="let product of featured">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trending Banner ── -->
+<section class="section promo-banner-section">
+  <div class="container">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <span class="kron-badge badge-accent mb-3">Limited Time</span>
+        <h2>Up to <span class="gradient-text">30% OFF</span><br>on Trending Picks</h2>
+        <p>Don't miss out. These deals expire when the stock does.</p>
+        <a routerLink="/products" class="btn-kron-primary mt-3">
+          Grab the Deal <i class="bi bi-lightning-charge-fill"></i>
+        </a>
+      </div>
+      <div class="promo-visual">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Trending">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trending ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">What's hot</div>
+        <h2 class="section-title">Trending Now</h2>
+      </div>
+      <a routerLink="/products" class="btn-kron-ghost">Explore <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="trending-scroll">
+      <app-product-card *ngFor="let product of trending" [product]="product"
+                        class="trending-item fade-in-up">
+      </app-product-card>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trust Badges ── -->
+<section class="section-sm trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <i class="bi bi-truck"></i>
+        <div>
+          <div class="trust-title">Free Delivery</div>
+          <div class="trust-sub">On orders above ₹999</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="bi bi-shield-check"></i>
+        <div>
+          <div class="trust-title">Secure Payments</div>
+          <div class="trust-sub">256-bit SSL encrypted</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="bi bi-arrow-repeat"></i>
+        <div>
+          <div class="trust-title">Easy Returns</div>
+          <div class="trust-sub">30-day hassle-free returns</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="bi bi-headset"></i>
+        <div>
+          <div class="trust-title">24/7 Support</div>
+          <div class="trust-sub">We're here when you need us</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <span class="logo-icon">K</span>
+      <span class="logo-text">KRON STORE</span>
+    </div>
+    <h2 class="auth-headline">Join the KRON community.</h2>
+    <p class="auth-sub">Create your account to unlock exclusive deals, fast checkout, and personalized recommendations.</p>
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" alt="KRON">
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <h1 class="form-title">Create Account</h1>
+      <p class="form-sub">Already have one? <a routerLink="/login">Sign In</a></p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+        <!-- Name -->
+        <div class="form-group">
+          <label class="kron-label" for="reg-name">Full Name</label>
+          <div class="input-wrap">
+            <i class="bi bi-person input-icon"></i>
+            <input id="reg-name" formControlName="name" class="kron-input with-icon"
+                   [class.is-invalid]="isInvalid('name')" placeholder="Your full name">
+          </div>
+          <div class="invalid-feedback-kron" *ngIf="isInvalid('name')">Name must be at least 2 characters</div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="kron-label" for="reg-email">Email</label>
+          <div class="input-wrap">
+            <i class="bi bi-envelope input-icon"></i>
+            <input id="reg-email" formControlName="email" type="email" class="kron-input with-icon"
+                   [class.is-invalid]="isInvalid('email')" placeholder="you@example.com">
+          </div>
+          <div class="invalid-feedback-kron" *ngIf="isInvalid('email')">Enter a valid email</div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="kron-label" for="reg-pw">Password</label>
+          <div class="input-wrap">
+            <i class="bi bi-lock input-icon"></i>
+            <input id="reg-pw" formControlName="password"
+                   [type]="showPw() ? 'text' : 'password'"
+                   class="kron-input with-icon with-toggle" [class.is-invalid]="isInvalid('password')"
+                   placeholder="Min 8 characters">
+            <button type="button" class="pw-toggle" (click)="showPw.set(!showPw())">
+              <i class="bi" [class.bi-eye]="!showPw()" [class.bi-eye-slash]="showPw()"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback-kron" *ngIf="isInvalid('password')">Password must be at least 8 characters</div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="kron-label" for="reg-confirm">Confirm Password</label>
+          <div class="input-wrap">
+            <i class="bi bi-lock-fill input-icon"></i>
+            <input id="reg-confirm" formControlName="confirmPassword"
+                   [type]="showConfirm() ? 'text' : 'password'"
+                   class="kron-input with-icon with-toggle"
+                   [class.is-invalid]="isInvalid('confirmPassword') || (form.errors?.['passwordMismatch'] && f('confirmPassword')?.touched)"
+                   placeholder="Repeat password">
+            <button type="button" class="pw-toggle" (click)="showConfirm.set(!showConfirm())">
+              <i class="bi" [class.bi-eye]="!showConfirm()" [class.bi-eye-slash]="showConfirm()"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback-kron" *ngIf="form.errors?.['passwordMismatch'] && f('confirmPassword')?.touched">
+            Passwords do not match
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group">
+          <label class="remember-check">
+            <input type="checkbox" formControlName="terms">
+            <span>I agree to the <a href="#" class="text-accent">Terms of Service</a> and <a href="#" class="text-accent">Privacy Policy</a></span>
+          </label>
+          <div class="invalid-feedback-kron" *ngIf="isInvalid('terms')">You must accept the terms</div>
+        </div>
+
+        <button type="submit" class="btn-kron-primary submit-btn" id="register-submit-btn" [disabled]="isLoading()">
+          <span class="btn-spinner" *ngIf="isLoading()"></span>
+          {{ isLoading() ? 'Creating account...' : 'Create Account' }}
+          <i class="bi bi-arrow-right" *ngIf="!isLoading()"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="cart-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="page-header-inner">
+      <h1 class="page-title">Shopping Cart</h1>
+      <span class="cart-count-label">{{ cart.cartCount() }} item{{ cart.cartCount() !== 1 ? 's' : '' }}</span>
+    </div>
+
+    <ng-container *ngIf="cart.items().length > 0; else emptyCart">
+      <div class="cart-layout">
+
+        <!-- Cart Items -->
+        <div class="cart-items-section">
+          <div class="cart-item" *ngFor="let item of cart.items()">
+            <a [routerLink]="['/products', item.product.slug]" class="item-image-wrap">
+              <img [src]="item.product.images[0]" [alt]="item.product.name">
+            </a>
+
+            <div class="item-details">
+              <div class="item-category">{{ item.product.category }}</div>
+              <a [routerLink]="['/products', item.product.slug]" class="item-name">{{ item.product.name }}</a>
+              <div class="item-brand">by {{ item.product.brand }}</div>
+
+              <div class="item-controls">
+                <div class="qty-control">
+                  <button (click)="updateQty(item.product.id, item.quantity - 1)" [disabled]="item.quantity <= 1">
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="updateQty(item.product.id, item.quantity + 1)">
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+
+                <button class="remove-btn" (click)="remove(item.product.id)" title="Remove">
+                  <i class="bi bi-trash3"></i> Remove
+                </button>
+              </div>
+            </div>
+
+            <div class="item-price-col">
+              <div class="item-unit-price">₹{{ item.product.price | number }} × {{ item.quantity }}</div>
+              <div class="item-total-price">₹{{ (item.product.price * item.quantity) | number }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3 class="summary-title">Order Summary</h3>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>₹{{ subtotal() | number }}</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (18%)</span>
+              <span>₹{{ tax() | number }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span [class.free-delivery]="delivery() === 0">
+                {{ delivery() === 0 ? 'FREE' : '₹' + delivery() }}
+              </span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span>₹{{ total() | number }}</span>
+          </div>
+
+          <div class="free-delivery-note" *ngIf="delivery() > 0">
+            <i class="bi bi-info-circle"></i>
+            Add ₹{{ 999 - subtotal() > 0 ? (999 - subtotal()) : 0 }} more for free delivery
+          </div>
+
+          <!-- Coupon -->
+          <div class="coupon-row">
+            <input type="text" class="kron-input" placeholder="Coupon code" id="coupon-input">
+            <button class="btn-kron-ghost apply-btn">Apply</button>
+          </div>
+
+          <a routerLink="/checkout" class="btn-kron-primary checkout-btn" id="proceed-checkout-btn">
+            Proceed to Checkout <i class="bi bi-arrow-right"></i>
+          </a>
+
+          <a routerLink="/products" class="continue-shopping">
+            <i class="bi bi-arrow-left"></i> Continue Shopping
+          </a>
+
+          <!-- Security -->
+          <div class="security-badges">
+            <span><i class="bi bi-shield-lock"></i> Secure checkout</span>
+            <span><i class="bi bi-lock"></i> SSL encrypted</span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Empty Cart -->
+    <ng-template #emptyCart>
+      <div class="empty-cart">
+        <div class="empty-cart-icon">
+          <i class="bi bi-bag-x"></i>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+        <a routerLink="/products" class="btn-kron-primary" id="empty-cart-shop-btn">
+          Start Shopping <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </ng-template>
+  </div>
+</div>
